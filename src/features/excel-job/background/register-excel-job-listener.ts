@@ -141,7 +141,7 @@ function buildApiUrl(month: string): string {
   )}&workType=MONTHLY`;
 }
 
-function normalizeMonthToApiDate(month: string): string {
+export function normalizeMonthToApiDate(month: string): string {
   if (!MONTH_PATTERN.test(month)) {
     throw new Error("Invalid month format. Use YYYY-MM.");
   }
@@ -177,7 +177,7 @@ function resolveDownloadFileName(
   return sanitizeDownloadFileName(rawName, month);
 }
 
-function parseContentDispositionFileName(
+export function parseContentDispositionFileName(
   contentDisposition: string
 ): string | null {
   const utf8Match = contentDisposition.match(/filename\*=UTF-8''([^;]+)/i);
@@ -189,7 +189,7 @@ function parseContentDispositionFileName(
   return basicMatch?.[1] ?? null;
 }
 
-function sanitizeDownloadFileName(fileName: string, month: string): string {
+export function sanitizeDownloadFileName(fileName: string, month: string): string {
   const noPath = fileName.replace(/[\\/]+/g, "_");
   const cleaned = noPath
     .replace(/[\u0000-\u001f\u007f<>:"|?*]+/g, "_")

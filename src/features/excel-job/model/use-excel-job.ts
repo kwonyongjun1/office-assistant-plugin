@@ -471,7 +471,7 @@ async function buildPngBlobFromRows(rows: string[][]): Promise<Blob | null> {
   });
 }
 
-function parseTsv(tsv: string): string[][] {
+export function parseTsv(tsv: string): string[][] {
   if (!tsv) {
     return [];
   }
@@ -485,7 +485,7 @@ function parseTsv(tsv: string): string[][] {
   });
 }
 
-function findHeaderRowIndex(rows: string[][]): number {
+export function findHeaderRowIndex(rows: string[][]): number {
   const firstDateIndex = rows.findIndex((row) =>
     DATE_ROW_PATTERN.test((row[0] ?? "").trim())
   );
@@ -495,7 +495,7 @@ function findHeaderRowIndex(rows: string[][]): number {
   return 4;
 }
 
-function classifyRow(
+export function classifyRow(
   row: string[],
   rowIndex: number,
   headerRowIndex: number
@@ -527,7 +527,7 @@ function classifyRow(
   return "data";
 }
 
-function escapeHtml(text: string): string {
+export function escapeHtml(text: string): string {
   return text
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
